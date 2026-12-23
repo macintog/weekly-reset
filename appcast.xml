@@ -1,0 +1,25 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Weekly Reset</title>
+        <item>
+            <title>0.2.0</title>
+            <pubDate>Wed, 23 Dec 2026 13:16:29 -0500</pubDate>
+            <link>https://macintog.github.io/weekly-reset/</link>
+            <sparkle:version>165</sparkle:version>
+            <sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h1>Weekly Reset 0.2.0</h1>
+<ul>
+  <li><strong>0.2.0:</strong> Codex Weekly Reset is now Weekly Reset. Track Antigravity weekly and 5-hour limits on their own or alongside Codex in the menu bar and popover.</li>
+</ul>
+]]></description>
+            <enclosure url="https://macintog.github.io/weekly-reset/downloads/WeeklyReset-v0.2.0-b165.zip" length="3632986" type="application/octet-stream" sparkle:edSignature="aHJ2m7BpcWuVUzqdjMz3uyQQOzBOyezycvxB2i7Q+OFc748hkxWktSmxC69QjpRM5AWNAta8GAbvPWFfs9icDg=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: IZLPvF9hTChwtpnl2PIpCoDekGP9f+k7OOfxEaIGoi0AZFTWrzLV+jIQCeH8suGxgcj035UVIIIfEaiDLeXqCA==
+length: 1459
+-->
