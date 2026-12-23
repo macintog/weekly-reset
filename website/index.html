@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Weekly Reset</title>
+  <meta name="description" content="A native macOS menu bar app for tracking weekly and 5-hour quota across Codex and Antigravity, banked resets, and upcoming reset expirations.">
+  <link rel="canonical" href="https://macintog.github.io/weekly-reset/">
+  <meta property="og:title" content="Weekly Reset">
+  <meta property="og:description" content="Track Antigravity and Codex weekly and 5-hour limits, banked resets, and upcoming expirations without leaving the menu bar.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://macintog.github.io/weekly-reset/">
+  <meta property="og:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=200">
+  <meta property="og:image:secure_url" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=200">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1426">
+  <meta property="og:image:height" content="1032">
+  <meta property="og:image:alt" content="Weekly Reset showing weekly capacity, banked resets, and a native macOS alert">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=200">
+  <meta name="twitter:image:alt" content="Weekly Reset showing weekly capacity, banked resets, and a native macOS alert">
+  <meta name="theme-color" content="#090a0c">
+  <link rel="icon" href="assets/app-icon.png">
+  <link rel="apple-touch-icon" href="assets/app-icon.png">
+  <link rel="preload" href="assets/weekly-reset-alert.jpg" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="product-lockup" href="https://github.com/macintog/weekly-reset" aria-label="Weekly Reset on GitHub">
+        <img src="assets/app-icon.png" width="40" height="40" alt="" class="app-icon">
+        <span>Weekly Reset</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Site links">
+        <a href="#whats-new">What’s new</a>
+        <a href="https://github.com/macintog/weekly-reset">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="release-line"><span class="release-dot" aria-hidden="true"></span>Version 0.2.0 is available</p>
+          <h1 id="hero-title">Know your weekly limit. <span>Keep every reset in view.</span></h1>
+          <p class="lede">Track Antigravity and Codex weekly and 5-hour limits side by side or on their own, compare remaining capacity with the time left, and choose which alerts you get from the macOS menu bar.</p>
+
+          <div class="actions" aria-label="Download and release links">
+            <a class="button button-primary" href="downloads/WeeklyReset.zip">Download 0.2.0</a>
+            <a class="button button-secondary" href="https://github.com/macintog/weekly-reset/releases/tag/v0.2.0">Release notes <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <p class="download-meta">macOS 14 or later <span aria-hidden="true">·</span> Signed, notarized, and automatically updated</p>
+        </div>
+
+        <figure class="hero-visual">
+          <a class="preview-link" href="assets/weekly-reset-alert.jpg" aria-label="Open the full-size Weekly Reset launch warning screenshot">
+            <div class="preview-frame">
+              <img class="app-preview-image" src="assets/weekly-reset-alert.jpg" width="1426" height="1032" alt="Weekly Reset showing 44 percent weekly capacity, five banked resets, a reset expiring today, and its matching native macOS notification">
+            </div>
+          </a>
+        </figure>
+      </section>
+
+      <section class="release-section" id="whats-new" aria-labelledby="release-title">
+        <div class="release-heading">
+          <p>What’s new</p>
+          <h2 id="release-title">Recent improvements, at a glance.</h2>
+        </div>
+
+        <dl class="feature-list">
+          <div class="feature-row feature-row-primary">
+            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.2.0</dt>
+            <dd>Codex Weekly Reset is now Weekly Reset. Track Antigravity weekly and 5-hour limits on their own or alongside Codex in the menu bar and popover.</dd>
+          </div>
+          <div class="feature-row">
+            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.10</dt>
+            <dd>See when Codex is using credits, track your 5-hour limit and reset time, and check your credit balance.</dd>
+          </div>
+          <div class="feature-row">
+            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.9</dt>
+            <dd>See how your weekly usage compares with the time left, check when each banked reset expires, and choose which alerts you get.</dd>
+          </div>
+          <div class="feature-row">
+            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.8</dt>
+            <dd>Keep seeing your live Codex limits after updating the ChatGPT app.</dd>
+          </div>
+          <div class="feature-row">
+            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.7</dt>
+            <dd>See clear reset dates, neutral empty icon outlines, and a menu bar window that fits its contents.</dd>
+          </div>
+          <div class="feature-row">
+            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.6</dt>
+            <dd>More reliable Codex usage updates and menu bar behavior.</dd>
+          </div>
+          <div class="feature-row">
+            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.5</dt>
+            <dd>Get notified when Codex gives you a new banked reset.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="confidence-row" aria-label="Product details">
+        <p><strong>Glanceable.</strong> Weekly capacity stays in the menu bar.</p>
+        <p><strong>Native.</strong> SwiftUI popover and macOS notifications.</p>
+        <p><strong>Private.</strong> Reads your local Codex app server and Antigravity CLI.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Weekly Reset is an independent utility. It is not affiliated with, endorsed by, or supported by OpenAI or Google.</p>
+      <a href="https://github.com/macintog/weekly-reset/releases/tag/v0.2.0">Version 0.2.0</a>
+    </footer>
+  </div>
+</body>
+</html>
