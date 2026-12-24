@@ -14,13 +14,13 @@ This is an independent utility. It is not affiliated with, endorsed by, or suppo
 
 ## Download
 
-[**Download Weekly Reset 0.2.0**](https://macintog.github.io/weekly-reset/downloads/WeeklyReset.zip)
+[**Download Weekly Reset 0.2.1**](https://macintog.github.io/weekly-reset/downloads/WeeklyReset.zip)
 
-Requires macOS 14 or later. The release app is Developer ID signed, Apple-notarized, and stapled. See the [0.2.0 release notes](https://github.com/macintog/weekly-reset/releases/tag/v0.2.0).
+Requires macOS 14 or later. The release app is Developer ID signed, Apple-notarized, and stapled. See the [0.2.1 release notes](https://github.com/macintog/weekly-reset/releases/tag/v0.2.1).
 
 ## What’s New
 
-- **0.2.0:** Codex Weekly Reset is now Weekly Reset. Track Antigravity weekly and 5-hour limits on their own or alongside Codex in the menu bar and popover.
+- **0.2.1:** New app icon matching the dual-source menu bar indicator, with clean edges across light and dark macOS surfaces.
 
 ## Run
 
