@@ -4,71 +4,153 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Weekly Reset</title>
-  <meta name="description" content="A native macOS menu bar app for tracking weekly and 5-hour quota across Codex and Antigravity, banked resets, and upcoming reset expirations.">
+  <title>Weekly Reset — Codex and Antigravity limits for macOS</title>
+  <meta name="description" content="Track weekly and 5-hour limits for Codex, Antigravity, or both from your Mac’s menu bar. See how much remains and when each limit resets.">
   <link rel="canonical" href="https://macintog.github.io/weekly-reset/">
-  <meta property="og:title" content="Weekly Reset">
-  <meta property="og:description" content="Track Antigravity and Codex weekly and 5-hour limits, banked resets, and upcoming expirations without leaving the menu bar.">
+  <meta property="og:title" content="Weekly Reset — Codex and Antigravity in your menu bar">
+  <meta property="og:description" content="See how much quota you have left, how your usage compares with the time remaining, and when your limits reset. Free and open source for macOS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://macintog.github.io/weekly-reset/">
-  <meta property="og:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=200">
-  <meta property="og:image:secure_url" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=200">
+  <meta property="og:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=201">
+  <meta property="og:image:secure_url" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=201">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1426">
-  <meta property="og:image:height" content="1032">
-  <meta property="og:image:alt" content="Weekly Reset showing weekly capacity, banked resets, and a native macOS alert">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Weekly Reset showing Antigravity at 84%, Codex at 100%, and a macOS notification that Codex weekly quota has increased.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=200">
-  <meta name="twitter:image:alt" content="Weekly Reset showing weekly capacity, banked resets, and a native macOS alert">
+  <meta name="twitter:title" content="Weekly Reset — Codex and Antigravity in your menu bar">
+  <meta name="twitter:description" content="See how much quota you have left, how your usage compares with the time remaining, and when your limits reset. Free and open source for macOS.">
+  <meta name="twitter:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=201">
+  <meta name="twitter:image:alt" content="Weekly Reset showing Antigravity at 84%, Codex at 100%, and a macOS notification that Codex weekly quota has increased.">
   <meta name="theme-color" content="#090a0c">
-  <link rel="icon" href="assets/app-icon.png">
+  <link rel="icon" href="assets/app-icon-header.png">
   <link rel="apple-touch-icon" href="assets/app-icon.png">
-  <link rel="preload" href="assets/weekly-reset-alert.jpg" as="image">
+  <link rel="preload" href="assets/weekly-reset-popover.png" as="image">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="site-shell">
     <header class="site-header">
       <a class="product-lockup" href="https://github.com/macintog/weekly-reset" aria-label="Weekly Reset on GitHub">
-        <img src="assets/app-icon.png" width="40" height="40" alt="" class="app-icon">
+        <img src="assets/app-icon-header.png" width="36" height="36" alt="" class="app-icon">
         <span>Weekly Reset</span>
       </a>
 
       <nav class="site-nav" aria-label="Site links">
         <a href="#whats-new">What’s new</a>
-        <a href="https://github.com/macintog/weekly-reset">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/macintog/weekly-reset">GitHub</a>
       </nav>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="release-line"><span class="release-dot" aria-hidden="true"></span>Version 0.2.0 is available</p>
-          <h1 id="hero-title">Know your weekly limit. <span>Keep every reset in view.</span></h1>
-          <p class="lede">Track Antigravity and Codex weekly and 5-hour limits side by side or on their own, compare remaining capacity with the time left, and choose which alerts you get from the macOS menu bar.</p>
+          <h1 id="hero-title">How much quota is left this week?</h1>
+          <p class="lede">Track weekly and 5-hour limits for Codex, Antigravity, or both from your Mac’s menu bar.</p>
 
-          <div class="actions" aria-label="Download and release links">
+          <div class="actions" aria-label="Download and demo links">
             <a class="button button-primary" href="downloads/WeeklyReset.zip">Download 0.2.0</a>
-            <a class="button button-secondary" href="https://github.com/macintog/weekly-reset/releases/tag/v0.2.0">Release notes <span aria-hidden="true">↗</span></a>
+            <a class="text-action" href="#demo">Watch 30-second demo</a>
           </div>
 
-          <p class="download-meta">macOS 14 or later <span aria-hidden="true">·</span> Signed, notarized, and automatically updated</p>
+          <div class="download-meta">
+            <p>Version 0.2.0 <span aria-hidden="true">·</span> macOS 14 or later</p>
+            <p>Free <span aria-hidden="true">·</span> Developer ID signed <span aria-hidden="true">·</span> Apple notarized</p>
+          </div>
         </div>
 
-        <figure class="hero-visual">
-          <a class="preview-link" href="assets/weekly-reset-alert.jpg" aria-label="Open the full-size Weekly Reset launch warning screenshot">
-            <div class="preview-frame">
-              <img class="app-preview-image" src="assets/weekly-reset-alert.jpg" width="1426" height="1032" alt="Weekly Reset showing 44 percent weekly capacity, five banked resets, a reset expiring today, and its matching native macOS notification">
-            </div>
-          </a>
+        <figure class="hero-visual" data-hero-rotator>
+          <div class="hero-tabs" role="tablist" aria-label="App views">
+            <button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-slide="0">Overview</button>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-slide="1">Detail</button>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-slide="2">Restored</button>
+          </div>
+
+          <div class="hero-stage">
+            <a class="media-link hero-slide is-active" data-slide-panel="0" href="assets/weekly-reset-popover.png" aria-label="Open full-size Weekly Reset overview screenshot">
+              <img
+                class="popover-image"
+                src="assets/weekly-reset-popover.png"
+                width="772"
+                height="663"
+                alt="Antigravity has 84% of its weekly quota remaining. Codex has reached its weekly limit and is using credits, with one banked reset available."
+              >
+            </a>
+            <a class="media-link hero-slide" data-slide-panel="1" href="assets/weekly-reset-antigravity.png" aria-label="Open full-size Antigravity detail screenshot" tabindex="-1" aria-hidden="true">
+              <img
+                class="popover-image"
+                src="assets/weekly-reset-antigravity.png"
+                width="772"
+                height="849"
+                alt="Antigravity detail view showing an 84% weekly ring on pace with 72% of the week left, Monday reset time, and 94% left in the 5-hour window."
+              >
+            </a>
+            <a class="media-link hero-slide" data-slide-panel="2" href="assets/weekly-reset-restored.png" aria-label="Open full-size restored dual-source overview screenshot" tabindex="-1" aria-hidden="true">
+              <img
+                class="popover-image"
+                src="assets/weekly-reset-restored.png"
+                width="772"
+                height="663"
+                alt="Weekly Reset showing both Antigravity at 84% and Codex at 100% on pace, with both rows of the menu bar icon filled."
+              >
+            </a>
+          </div>
+
+          <figcaption class="indicator-caption">
+            <svg class="menubar-glyph" width="24" height="24" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <polygon points="2.875,2 6.875,2 5.125,8 1.125,8" fill="#f5f3ef" stroke="#f5f3ef" stroke-width="0.65" stroke-linejoin="round"/>
+              <polygon points="7.875,2 11.875,2 10.125,8 6.125,8" fill="#f5f3ef" stroke="#f5f3ef" stroke-width="0.65" stroke-linejoin="round"/>
+              <polygon points="12.875,2 16.875,2 15.125,8 11.125,8" fill="none" stroke="rgba(245,243,239,0.36)" stroke-width="0.65" stroke-linejoin="round"/>
+              <polygon points="12.875,2 15.542,2 13.792,8 11.125,8" fill="#f5f3ef" stroke="#f5f3ef" stroke-width="0.45" stroke-linejoin="round"/>
+              <g class="glyph-row-codex">
+                <polygon points="2.875,10 6.875,10 5.125,16 1.125,16" fill="none" stroke="rgba(245,243,239,0.36)" stroke-width="0.65" stroke-linejoin="round"/>
+                <polygon points="7.875,10 11.875,10 10.125,16 6.125,16" fill="none" stroke="rgba(245,243,239,0.36)" stroke-width="0.65" stroke-linejoin="round"/>
+                <polygon points="12.875,10 16.875,10 15.125,16 11.125,16" fill="none" stroke="rgba(245,243,239,0.36)" stroke-width="0.65" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <span data-hero-caption>Each row shows one tool’s remaining weekly quota. You can change the order in Settings.</span>
+          </figcaption>
         </figure>
       </section>
 
-      <section class="release-section" id="whats-new" aria-labelledby="release-title">
-        <div class="release-heading">
-          <p>What’s new</p>
-          <h2 id="release-title">Recent improvements, at a glance.</h2>
+      <section class="showcase-section" id="demo" aria-labelledby="pace-title">
+        <div class="pace-column">
+          <h2 id="pace-title">Are you on pace?</h2>
+          <p class="section-copy">The white tick marks how much of the week is left. If your remaining quota extends past it, you’re on pace.</p>
+
+          <figure class="pace-visual">
+            <a class="media-link" href="assets/weekly-reset-antigravity.png" aria-label="Open full Antigravity weekly and 5-hour detail screenshot">
+              <img
+                class="pace-image"
+                src="assets/weekly-reset-pace.png"
+                width="772"
+                height="390"
+                alt="Antigravity weekly detail view showing an 84% green ring past the white pace marker with 72% of the week left."
+              >
+            </a>
+            <figcaption>Antigravity has 84% remaining with 72% of the week left.</figcaption>
+          </figure>
         </div>
+
+        <div class="video-column">
+          <video
+            class="demo-video"
+            controls
+            playsinline
+            preload="metadata"
+            poster="assets/weekly-reset-poster.jpg"
+            width="1920"
+            height="1080"
+            aria-label="Weekly Reset 0.2.0 demo — tracking Codex and Antigravity limits in the macOS menu bar."
+          >
+            <source src="assets/weekly-reset-0.2.0.mp4" type="video/mp4">
+            <track kind="captions" src="assets/weekly-reset-0.2.0.vtt" srclang="en" label="English" default>
+          </video>
+        </div>
+      </section>
+
+      <section class="release-section" id="whats-new" aria-labelledby="release-title">
+        <h2 id="release-title">What’s new</h2>
 
         <dl class="feature-list">
           <div class="feature-row feature-row-primary">
@@ -76,43 +158,152 @@
             <dd>Codex Weekly Reset is now Weekly Reset. Track Antigravity weekly and 5-hour limits on their own or alongside Codex in the menu bar and popover.</dd>
           </div>
           <div class="feature-row">
-            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.10</dt>
+            <dt><span class="feature-signal muted" aria-hidden="true"></span>0.1.10</dt>
             <dd>See when Codex is using credits, track your 5-hour limit and reset time, and check your credit balance.</dd>
           </div>
           <div class="feature-row">
-            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.9</dt>
+            <dt><span class="feature-signal muted" aria-hidden="true"></span>0.1.9</dt>
             <dd>See how your weekly usage compares with the time left, check when each banked reset expires, and choose which alerts you get.</dd>
           </div>
           <div class="feature-row">
-            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.8</dt>
+            <dt><span class="feature-signal muted" aria-hidden="true"></span>0.1.8</dt>
             <dd>Keep seeing your live Codex limits after updating the ChatGPT app.</dd>
           </div>
           <div class="feature-row">
-            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.7</dt>
+            <dt><span class="feature-signal muted" aria-hidden="true"></span>0.1.7</dt>
             <dd>See clear reset dates, neutral empty icon outlines, and a menu bar window that fits its contents.</dd>
           </div>
           <div class="feature-row">
-            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.6</dt>
+            <dt><span class="feature-signal muted" aria-hidden="true"></span>0.1.6</dt>
             <dd>More reliable Codex usage updates and menu bar behavior.</dd>
           </div>
           <div class="feature-row">
-            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.1.5</dt>
+            <dt><span class="feature-signal muted" aria-hidden="true"></span>0.1.5</dt>
             <dd>Get notified when Codex gives you a new banked reset.</dd>
           </div>
         </dl>
       </section>
 
       <section class="confidence-row" aria-label="Product details">
-        <p><strong>Glanceable.</strong> Weekly capacity stays in the menu bar.</p>
-        <p><strong>Native.</strong> SwiftUI popover and macOS notifications.</p>
-        <p><strong>Private.</strong> Reads your local Codex app server and Antigravity CLI.</p>
+        <p><strong>Native to macOS</strong> A SwiftUI popover and configurable macOS notifications.</p>
+        <p><strong>Local readings</strong> Reads limits from the Codex app server and Antigravity CLI.</p>
+        <p><strong>Open source</strong> Available on GitHub under the <a href="https://github.com/macintog/weekly-reset/blob/main/LICENSE">MIT license</a>.</p>
       </section>
     </main>
 
     <footer class="site-footer">
       <p>Weekly Reset is an independent utility. It is not affiliated with, endorsed by, or supported by OpenAI or Google.</p>
-      <a href="https://github.com/macintog/weekly-reset/releases/tag/v0.2.0">Version 0.2.0</a>
+      <div class="footer-links">
+        <a href="https://github.com/macintog/weekly-reset/releases/tag/v0.2.0">Release notes</a>
+        <a href="https://github.com/macintog/weekly-reset">GitHub</a>
+      </div>
     </footer>
   </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector("[data-hero-rotator]");
+      if (!root) return;
+      const tabs = Array.from(root.querySelectorAll("[data-slide]"));
+      const panels = Array.from(root.querySelectorAll("[data-slide-panel]"));
+      const caption = root.querySelector("[data-hero-caption]");
+      const codexCells = Array.from(root.querySelectorAll(".glyph-row-codex polygon"));
+      const stage = root.querySelector(".hero-stage");
+      const captions = [
+        "Each row shows one tool’s remaining weekly quota. You can change the order in Settings.",
+        "Click either row—or press ⌘1 / ⌘2—for weekly pace, exact reset time, and 5-hour limits.",
+        "When quota returns, both rows turn green and the menu bar icon fills back in."
+      ];
+      const INTERVAL_MS = 4500;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let active = 0;
+      let timer = null;
+      let paused = false;
+
+      function syncHeight() {
+        const current = panels[active];
+        if (current && stage) {
+          const h = current.offsetHeight;
+          if (h > 0) stage.style.height = h + "px";
+        }
+      }
+
+      function show(index) {
+        active = (index + panels.length) % panels.length;
+        tabs.forEach((tab, i) => {
+          const on = i === active;
+          tab.classList.toggle("is-active", on);
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        panels.forEach((panel, i) => {
+          const on = i === active;
+          panel.classList.toggle("is-active", on);
+          panel.setAttribute("aria-hidden", on ? "false" : "true");
+          if (on) panel.removeAttribute("tabindex");
+          else panel.setAttribute("tabindex", "-1");
+        });
+        if (caption) caption.textContent = captions[active];
+        const restored = active === 2;
+        codexCells.forEach((poly) => {
+          poly.setAttribute("fill", restored ? "#f5f3ef" : "none");
+          poly.setAttribute("stroke", restored ? "#f5f3ef" : "rgba(245,243,239,0.36)");
+        });
+        syncHeight();
+      }
+
+      function stop() {
+        if (timer !== null) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function start() {
+        stop();
+        if (paused || reducedMotion.matches || document.hidden) return;
+        timer = setInterval(() => show(active + 1), INTERVAL_MS);
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => {
+          show(i);
+          start();
+        });
+        tab.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            const next = event.key === "ArrowRight" ? i + 1 : i - 1;
+            const target = (next + tabs.length) % tabs.length;
+            show(target);
+            tabs[target].focus();
+            start();
+          }
+        });
+      });
+
+      root.addEventListener("mouseenter", () => { paused = true; stop(); });
+      root.addEventListener("mouseleave", () => { paused = false; start(); });
+      root.addEventListener("focusin", () => { paused = true; stop(); });
+      root.addEventListener("focusout", (event) => {
+        if (!root.contains(event.relatedTarget)) {
+          paused = false;
+          start();
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop(); else start();
+      });
+      if (reducedMotion.addEventListener) {
+        reducedMotion.addEventListener("change", () => {
+          if (reducedMotion.matches) stop(); else start();
+        });
+      }
+      window.addEventListener("resize", syncHeight);
+      window.addEventListener("load", syncHeight);
+
+      show(0);
+      start();
+    })();
+  </script>
 </body>
 </html>
