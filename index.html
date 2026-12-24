@@ -11,8 +11,8 @@
   <meta property="og:description" content="See how much quota you have left, how your usage compares with the time remaining, and when your limits reset. Free and open source for macOS.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://macintog.github.io/weekly-reset/">
-  <meta property="og:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=201">
-  <meta property="og:image:secure_url" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=201">
+  <meta property="og:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=202">
+  <meta property="og:image:secure_url" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=202">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Weekly Reset — Codex and Antigravity in your menu bar">
   <meta name="twitter:description" content="See how much quota you have left, how your usage compares with the time remaining, and when your limits reset. Free and open source for macOS.">
-  <meta name="twitter:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=201">
+  <meta name="twitter:image" content="https://macintog.github.io/weekly-reset/assets/weekly-reset-alert.jpg?v=202">
   <meta name="twitter:image:alt" content="Weekly Reset showing Antigravity at 84%, Codex at 100%, and a macOS notification that Codex weekly quota has increased.">
   <meta name="theme-color" content="#090a0c">
   <link rel="icon" href="assets/app-icon-header.png">
@@ -49,25 +49,25 @@
           <p class="lede">Track weekly and 5-hour limits for Codex, Antigravity, or both from your Mac’s menu bar.</p>
 
           <div class="actions" aria-label="Download and demo links">
-            <a class="button button-primary" href="downloads/WeeklyReset.zip">Download 0.2.0</a>
+            <a class="button button-primary" href="downloads/WeeklyReset.zip">Download 0.2.1</a>
             <a class="text-action" href="#demo">Watch 30-second demo</a>
           </div>
 
           <div class="download-meta">
-            <p>Version 0.2.0 <span aria-hidden="true">·</span> macOS 14 or later</p>
+            <p>Version 0.2.1 <span aria-hidden="true">·</span> macOS 14 or later</p>
             <p>Free <span aria-hidden="true">·</span> Developer ID signed <span aria-hidden="true">·</span> Apple notarized</p>
           </div>
         </div>
 
         <figure class="hero-visual" data-hero-rotator>
           <div class="hero-tabs" role="tablist" aria-label="App views">
-            <button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-slide="0">Overview</button>
-            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-slide="1">Detail</button>
-            <button type="button" class="hero-tab" role="tab" aria-selected="false" data-slide="2">Restored</button>
+            <button type="button" class="hero-tab is-active" role="tab" aria-selected="true" aria-controls="hero-panel-0" tabindex="0" data-slide="0">Overview</button>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" aria-controls="hero-panel-1" tabindex="-1" data-slide="1">Detail</button>
+            <button type="button" class="hero-tab" role="tab" aria-selected="false" aria-controls="hero-panel-2" tabindex="-1" data-slide="2">Restored</button>
           </div>
 
           <div class="hero-stage">
-            <a class="media-link hero-slide is-active" data-slide-panel="0" href="assets/weekly-reset-popover.png" aria-label="Open full-size Weekly Reset overview screenshot">
+            <a id="hero-panel-0" class="media-link hero-slide is-active" data-slide-panel="0" href="assets/weekly-reset-popover.png" aria-label="Open full-size Weekly Reset overview screenshot">
               <img
                 class="popover-image"
                 src="assets/weekly-reset-popover.png"
@@ -76,7 +76,7 @@
                 alt="Antigravity has 84% of its weekly quota remaining. Codex has reached its weekly limit and is using credits, with one banked reset available."
               >
             </a>
-            <a class="media-link hero-slide" data-slide-panel="1" href="assets/weekly-reset-antigravity.png" aria-label="Open full-size Antigravity detail screenshot" tabindex="-1" aria-hidden="true">
+            <a id="hero-panel-1" class="media-link hero-slide" data-slide-panel="1" href="assets/weekly-reset-antigravity.png" aria-label="Open full-size Antigravity detail screenshot" tabindex="-1" aria-hidden="true">
               <img
                 class="popover-image"
                 src="assets/weekly-reset-antigravity.png"
@@ -85,7 +85,7 @@
                 alt="Antigravity detail view showing an 84% weekly ring on pace with 72% of the week left, Monday reset time, and 94% left in the 5-hour window."
               >
             </a>
-            <a class="media-link hero-slide" data-slide-panel="2" href="assets/weekly-reset-restored.png" aria-label="Open full-size restored dual-source overview screenshot" tabindex="-1" aria-hidden="true">
+            <a id="hero-panel-2" class="media-link hero-slide" data-slide-panel="2" href="assets/weekly-reset-restored.png" aria-label="Open full-size restored dual-source overview screenshot" tabindex="-1" aria-hidden="true">
               <img
                 class="popover-image"
                 src="assets/weekly-reset-restored.png"
@@ -154,7 +154,11 @@
 
         <dl class="feature-list">
           <div class="feature-row feature-row-primary">
-            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.2.0</dt>
+            <dt><span class="feature-signal purple" aria-hidden="true"></span>0.2.1</dt>
+            <dd>New app icon matching the dual-source menu bar indicator, with clean edges across light and dark macOS surfaces.</dd>
+          </div>
+          <div class="feature-row">
+            <dt><span class="feature-signal muted" aria-hidden="true"></span>0.2.0</dt>
             <dd>Codex Weekly Reset is now Weekly Reset. Track Antigravity weekly and 5-hour limits on their own or alongside Codex in the menu bar and popover.</dd>
           </div>
           <div class="feature-row">
@@ -194,7 +198,7 @@
     <footer class="site-footer">
       <p>Weekly Reset is an independent utility. It is not affiliated with, endorsed by, or supported by OpenAI or Google.</p>
       <div class="footer-links">
-        <a href="https://github.com/macintog/weekly-reset/releases/tag/v0.2.0">Release notes</a>
+        <a href="https://github.com/macintog/weekly-reset/releases/tag/v0.2.1">Release notes</a>
         <a href="https://github.com/macintog/weekly-reset">GitHub</a>
       </div>
     </footer>
@@ -216,9 +220,12 @@
       ];
       const INTERVAL_MS = 4500;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const tabBar = root.querySelector(".hero-tabs");
+      const captionEl = root.querySelector(".indicator-caption");
       let active = 0;
       let timer = null;
-      let paused = false;
+      let hovered = false;
+      let focused = false;
 
       function syncHeight() {
         const current = panels[active];
@@ -226,14 +233,23 @@
           const h = current.offsetHeight;
           if (h > 0) stage.style.height = h + "px";
         }
+        const maxPanelH = Math.max(...panels.map((p) => p.offsetHeight || 0));
+        if (maxPanelH > 0) {
+          const tabsH = tabBar ? tabBar.offsetHeight + 14 : 0;
+          const capH = captionEl ? Math.max(captionEl.offsetHeight, 74) + 14 : 0;
+          root.style.minHeight = Math.ceil(tabsH + maxPanelH + capH) + "px";
+        }
       }
 
       function show(index) {
+        const prevPanel = panels[active];
+        const hadSlideFocus = prevPanel && prevPanel.contains(document.activeElement);
         active = (index + panels.length) % panels.length;
         tabs.forEach((tab, i) => {
           const on = i === active;
           tab.classList.toggle("is-active", on);
           tab.setAttribute("aria-selected", on ? "true" : "false");
+          tab.tabIndex = on ? 0 : -1;
         });
         panels.forEach((panel, i) => {
           const on = i === active;
@@ -242,6 +258,7 @@
           if (on) panel.removeAttribute("tabindex");
           else panel.setAttribute("tabindex", "-1");
         });
+        if (hadSlideFocus && panels[active]) panels[active].focus();
         if (caption) caption.textContent = captions[active];
         const restored = active === 2;
         codexCells.forEach((poly) => {
@@ -260,7 +277,7 @@
 
       function start() {
         stop();
-        if (paused || reducedMotion.matches || document.hidden) return;
+        if (hovered || focused || reducedMotion.matches || document.hidden) return;
         timer = setInterval(() => show(active + 1), INTERVAL_MS);
       }
 
@@ -272,7 +289,7 @@
         tab.addEventListener("keydown", (event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault();
-            const next = event.key === "ArrowRight" ? i + 1 : i - 1;
+            const next = event.key === "ArrowRight" ? active + 1 : active - 1;
             const target = (next + tabs.length) % tabs.length;
             show(target);
             tabs[target].focus();
@@ -281,12 +298,12 @@
         });
       });
 
-      root.addEventListener("mouseenter", () => { paused = true; stop(); });
-      root.addEventListener("mouseleave", () => { paused = false; start(); });
-      root.addEventListener("focusin", () => { paused = true; stop(); });
+      root.addEventListener("mouseenter", () => { hovered = true; stop(); });
+      root.addEventListener("mouseleave", () => { hovered = false; start(); });
+      root.addEventListener("focusin", () => { focused = true; stop(); });
       root.addEventListener("focusout", (event) => {
         if (!root.contains(event.relatedTarget)) {
-          paused = false;
+          focused = false;
           start();
         }
       });
