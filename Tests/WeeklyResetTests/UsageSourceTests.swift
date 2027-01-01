@@ -257,30 +257,16 @@ final class UsageSourceTests: XCTestCase {
     XCTAssertEqual(DisplayFormatters.shortWindowResetText(now.addingTimeInterval(-5), now: now), "Awaiting update")
   }
 
-  func testMenuBarTooltipAndAccessibilityReflectUsageSourceWithoutExposingBalance() {
-    var calendar = Calendar(identifier: .gregorian)
-    calendar.timeZone = TimeZone(secondsFromGMT: -5 * 3600)!
-    let locale = Locale(identifier: "en_US")
-
+  func testMenuBarAccessibilityReflectsUsageSourceWithoutExposingBalance() {
     let active = makeSnapshot()
-    let activeTooltip = MenuBarStatusLabel.tooltip(
-      for: .ready(active), now: now, calendar: calendar, locale: locale
-    ).replacingOccurrences(of: "\u{202F}", with: " ")
-    XCTAssertTrue(activeTooltip.contains("6% weekly remaining · Resets in 3d 5h"))
-    XCTAssertTrue(activeTooltip.contains("Using credits · 5-hour limit resets at"))
-    XCTAssertFalse(activeTooltip.contains("40,225"))
-    XCTAssertFalse(activeTooltip.contains("40224"))
-
     let activeA11y = MenuBarLimitPresentation(state: .ready(active)).accessibilityValue
     XCTAssertEqual(activeA11y, "6% weekly remaining. 5-hour limit reached. Using credits.")
+    XCTAssertFalse(activeA11y.contains("40,225"))
+    XCTAssertFalse(activeA11y.contains("40224"))
 
     let normal = makeSnapshot(weeklyRemaining: 64, shortRemaining: 72, ordinaryUsageAllowed: true)
-    let normalTooltip = MenuBarStatusLabel.tooltip(
-      for: .ready(normal), now: now, calendar: calendar, locale: locale
-    )
-    XCTAssertTrue(normalTooltip.contains("64% weekly remaining"))
-    XCTAssertTrue(normalTooltip.contains("72% of 5-hour limit remaining"))
-    XCTAssertFalse(normalTooltip.contains("40,225"))
-    XCTAssertEqual(MenuBarLimitPresentation(state: .ready(normal)).accessibilityValue, "64% weekly remaining")
+    let normalA11y = MenuBarLimitPresentation(state: .ready(normal)).accessibilityValue
+    XCTAssertEqual(normalA11y, "64% weekly remaining")
+    XCTAssertFalse(normalA11y.contains("40,225"))
   }
 }

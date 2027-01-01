@@ -1,5 +1,4 @@
 import AppKit
-import Combine
 import SwiftUI
 
 @MainActor
@@ -9,7 +8,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private var screenWakeObserver: NSObjectProtocol?
   private var screenLockObserver: NSObjectProtocol?
   private var screenUnlockObserver: NSObjectProtocol?
-  private var tooltipUpdates: AnyCancellable?
 
   func applicationDidFinishLaunching(_ notification: Notification) {
     NSApp.setActivationPolicy(.accessory)
@@ -40,13 +38,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       Task { @MainActor in AppServices.monitor.setScreenLocked(false) }
     }
     PopoverDiagnostics.record("launch")
-    let clock = Timer.publish(every: 30, tolerance: 3, on: .main, in: .common).autoconnect().prepend(Date())
-    tooltipUpdates = AppServices.monitor.$sourceEntries
-      .combineLatest(AppServices.monitor.$preferences.map(\.display).removeDuplicates(), clock)
-      .receive(on: DispatchQueue.main)
-      .sink { entries, _, _ in
-        PopoverAnchorController.shared.updateTooltip(MenuBarStatusLabel.tooltip(for: entries, now: Date()))
-      }
   }
 }
 

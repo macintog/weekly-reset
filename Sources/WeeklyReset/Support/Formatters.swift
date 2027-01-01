@@ -137,21 +137,6 @@ enum DisplayFormatters {
     return "Resets " + alertResetDayAndTime(date, now: now, calendar: calendar, locale: locale)
   }
 
-  static func shortWindowTooltipResetText(
-    _ date: Date?,
-    now: Date = Date(),
-    calendar: Calendar = .autoupdatingCurrent,
-    locale: Locale = .autoupdatingCurrent
-  ) -> String? {
-    guard let date else { return nil }
-    guard date > now else { return "Awaiting update" }
-    let style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: calendar.timeZone)
-    if calendar.isDate(date, inSameDayAs: now) {
-      return "Resets at " + date.formatted(style.hour().minute())
-    }
-    return "Resets " + alertResetDayAndTime(date, now: now, calendar: calendar, locale: locale)
-  }
-
   static func shortPath(_ path: String) -> String {
     let home = FileManager.default.homeDirectoryForCurrentUser.path
     if path.hasPrefix(home) {

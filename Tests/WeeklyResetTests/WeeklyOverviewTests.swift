@@ -39,15 +39,6 @@ final class WeeklyOverviewTests: XCTestCase {
     XCTAssertFalse(glyph(0) === MenuBarLimitGlyphImage.image(for: MenuBarLimitPresentation(state: .loading)))
   }
 
-  @MainActor
-  func testMenuHelpUpdatesCountdownAndRemovesFailedValue() {
-    let state = MonitorState.ready(snapshot(62, seconds: 720))
-    XCTAssertEqual(MenuBarStatusLabel.tooltip(for: state, now: now), "62% weekly remaining · Resets in 12m")
-    XCTAssertEqual(MenuBarStatusLabel.tooltip(for: state, now: now.addingTimeInterval(60)),
-                   "62% weekly remaining · Resets in 11m")
-    XCTAssertEqual(MenuBarStatusLabel.tooltip(for: .failed("Offline"), now: now), "Unavailable")
-  }
-
   func testMissingBalanceCannotAppearToBeNewGrant() throws {
     let balance = RateLimitResetCredits(availableCount: 2)
     for json in ["{}", #"{"rateLimitResetCredits":{"credits":[]}}"#, #"{"rateLimitResetCredits":{"availableCount":null}}"#] {

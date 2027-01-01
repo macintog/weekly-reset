@@ -52,7 +52,6 @@ struct MenuBarStatusLabel: View {
       }
     }
     .opacity(isRefreshing ? 0.72 : 1)
-    .help(Self.tooltip(for: entries, now: Date()))
     .accessibilityIdentifier("menuBarStatusLabel")
     .accessibilityLabel(accessibilityTitle)
     .accessibilityValue(entries.count >= 2 ? multiPresentation.accessibilityValue : singlePresentation.accessibilityValue)
@@ -102,97 +101,6 @@ struct MenuBarStatusLabel: View {
 
   private var singleGlyph: Image { Image(nsImage: MenuBarLimitGlyphImage.image(for: singlePresentation)) }
   private var multiGlyph: Image { Image(nsImage: MenuBarMultiGlyphImage.image(for: multiPresentation)) }
-
-  static func tooltip(
-    for entries: [QuotaSourceEntry],
-    now: Date,
-    calendar: Calendar = .autoupdatingCurrent,
-    locale: Locale = .autoupdatingCurrent
-  ) -> String {
-    if entries.count == 1, let only = entries.first {
-      return tooltip(for: only.state.toMonitorState, now: now, calendar: calendar, locale: locale)
-    }
-
-    guard !entries.isEmpty else { return "Checking" }
-
-    return entries.map { entry in
-      multiLineTooltip(for: entry, now: now, calendar: calendar, locale: locale)
-    }.joined(separator: "\n")
-  }
-
-  private static func multiLineTooltip(
-    for entry: QuotaSourceEntry,
-    now: Date,
-    calendar: Calendar,
-    locale: Locale
-  ) -> String {
-    switch entry.state {
-    case .idle, .loading(nil):
-      return "\(entry.displayName): Checking"
-    case let .loading(lastKnown?):
-      return "\(entry.displayName): \(DisplayFormatters.percentage(lastKnown.remainingPercent)) weekly (refreshing)"
-    case let .signedOut(_, lastKnown):
-      if let lastKnown {
-        return "\(entry.displayName): Signed out · Last \(DisplayFormatters.percentage(lastKnown.remainingPercent)) · Run agy login"
-      }
-      return "\(entry.displayName): Signed out · Run agy login"
-    case let .failed(_, lastKnown):
-      if let lastKnown {
-        return "\(entry.displayName): Unavailable · Last \(DisplayFormatters.percentage(lastKnown.remainingPercent))"
-      }
-      return "\(entry.displayName): Unavailable"
-    case let .ready(snapshot):
-      let weekly = "\(DisplayFormatters.percentage(snapshot.remainingPercent)) weekly"
-      let reset = DisplayFormatters.countdown(until: snapshot.resetsAt, now: now)
-        .map { "Resets in \($0)" } ?? "Awaiting reset"
-      var parts = ["\(entry.displayName): \(weekly)", reset]
-      if let usageSource = UsageSourcePresentation.derive(from: snapshot) {
-        if let short = snapshot.shortWindow, short.isExhausted,
-           let shortReset = DisplayFormatters.shortWindowTooltipResetText(
-             short.resetsAt, now: now, calendar: calendar, locale: locale
-           ) {
-          parts.append("\(usageSource.status) (\(shortReset))")
-        } else {
-          parts.append(usageSource.status)
-        }
-      } else if let short = snapshot.shortWindow {
-        parts.append("5h \(DisplayFormatters.percentage(short.remainingPercent))")
-      }
-      return parts.joined(separator: " · ")
-    }
-  }
-
-  static func tooltip(
-    for state: MonitorState,
-    now: Date,
-    calendar: Calendar = .autoupdatingCurrent,
-    locale: Locale = .autoupdatingCurrent
-  ) -> String {
-    let presentation = MenuBarLimitPresentation(state: state)
-    guard let snapshot = state.snapshot else { return presentation.accessibilityValue }
-    let weekly = "\(DisplayFormatters.percentage(snapshot.remainingPercent)) weekly remaining"
-    let reset = DisplayFormatters.countdown(until: snapshot.resetsAt, now: now)
-      .map { "Resets in \($0)" } ?? "Awaiting reset"
-    var lines = ["\(weekly) · \(reset)"]
-
-    if let usageSource = UsageSourcePresentation.derive(from: snapshot) {
-      if let short = snapshot.shortWindow, short.isExhausted,
-         let shortReset = DisplayFormatters.shortWindowTooltipResetText(
-           short.resetsAt, now: now, calendar: calendar, locale: locale
-         ) {
-        let shortPhrase = shortReset.hasPrefix("Resets ")
-          ? "5-hour limit " + shortReset.prefix(1).lowercased() + shortReset.dropFirst()
-          : "5-hour limit · \(shortReset)"
-        lines.append("\(usageSource.status) · \(shortPhrase)")
-      } else {
-        lines.append("\(usageSource.status) · \(usageSource.detail)")
-      }
-    } else if let short = snapshot.shortWindow {
-      lines.append("\(DisplayFormatters.percentage(short.remainingPercent)) of 5-hour limit remaining")
-    }
-
-    return lines.joined(separator: "\n")
-  }
 }
 
 struct MenuBarLimitPresentation: Equatable {
@@ -308,8 +216,8 @@ struct MenuBarMultiLimitPresentation: Equatable {
 }
 
 enum MenuBarLimitGlyphImage {
-  // The percentage and tooltip can change without changing any of the nine
-  // cells. Keep just the current glyph, drawn at the destination scale.
+  // The percentage can change without changing any of the nine cells. Keep
+  // just the current glyph, drawn at the destination scale.
   @MainActor private static var last: (cells: Int, band: QuotaIndicatorBand, image: NSImage)?
 
   @MainActor
