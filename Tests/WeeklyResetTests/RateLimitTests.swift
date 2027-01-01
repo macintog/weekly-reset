@@ -488,6 +488,59 @@ final class RateLimitTests: XCTestCase {
     XCTAssertEqual(LimitNotificationPolicy.event(previous: previous, current: snapshot(remaining: 100)), .quotaIncreased)
   }
 
+  func testNotificationPolicyRequiresAtLeastThreePercentForEveryQuotaIncrease() {
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 44.218440), current: snapshot(remaining: 44.445717)))
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 44.433160), current: snapshot(remaining: 44.445717)))
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 54.98), current: snapshot(remaining: 55.75)))
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 55.5), current: snapshot(remaining: 55.7)))
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 53.0), current: snapshot(remaining: 55.9)))
+    XCTAssertEqual(
+      LimitNotificationPolicy.event(previous: snapshot(remaining: 52.9), current: snapshot(remaining: 55.9)),
+      .quotaIncreased
+    )
+    XCTAssertEqual(
+      LimitNotificationPolicy.event(previous: snapshot(remaining: 53.0), current: snapshot(remaining: 56.0)),
+      .quotaIncreased
+    )
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 48.0), current: snapshot(remaining: 52.0)))
+
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 99.6), current: snapshot(remaining: 100.0)))
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 99.0), current: snapshot(remaining: 100.0)))
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 98.0), current: snapshot(remaining: 100.0)))
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 97.01), current: snapshot(remaining: 100.0)))
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 98.0), current: snapshot(remaining: 99.8)))
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 100.0), current: snapshot(remaining: 100.0)))
+
+    XCTAssertEqual(
+      LimitNotificationPolicy.event(previous: snapshot(remaining: 97.0), current: snapshot(remaining: 100.0)),
+      .quotaIncreased
+    )
+    XCTAssertEqual(
+      LimitNotificationPolicy.event(previous: snapshot(remaining: 96.9), current: snapshot(remaining: 100.0)),
+      .quotaIncreased
+    )
+    XCTAssertEqual(
+      LimitNotificationPolicy.event(previous: snapshot(remaining: 90.0), current: snapshot(remaining: 100.0)),
+      .quotaIncreased
+    )
+
+    var disabled = Preferences()
+    disabled.restored = false
+    XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 97.0), current: snapshot(remaining: 100.0), preferences: disabled))
+
+    for prevTenths in 0...1000 {
+      let prev = Double(prevTenths) / 10.0
+      for deltaTenths in 1..<30 {
+        let curr = min(100.0, Double(prevTenths + deltaTenths) / 10.0)
+        guard curr - prev < 3.0 - 1e-6 else { continue }
+        XCTAssertNil(
+          LimitNotificationPolicy.event(previous: snapshot(remaining: prev), current: snapshot(remaining: curr)),
+          "Sub-3% transition \(prev) -> \(curr) must never fire .quotaIncreased"
+        )
+      }
+    }
+  }
+
   func testNotificationPolicyEmitsLowQuotaWhenCrossingTwentyPercent() {
     XCTAssertNil(LimitNotificationPolicy.event(previous: nil, current: snapshot(remaining: 20)))
     XCTAssertNil(LimitNotificationPolicy.event(previous: snapshot(remaining: 20), current: snapshot(remaining: 12)))

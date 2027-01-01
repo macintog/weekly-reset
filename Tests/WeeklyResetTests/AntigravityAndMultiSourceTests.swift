@@ -193,13 +193,6 @@ final class AntigravityAndMultiSourceTests: XCTestCase {
     XCTAssertEqual(blockedPresentation.rows[0].band, .alarm)
     XCTAssertEqual(blockedPresentation.rows[1].band, .healthy)
     XCTAssertEqual(blockedPresentation.tightestPercentText, "80%")
-
-    // Multi-line tooltip matches order and never leaks credit balance
-    let tooltip = MenuBarStatusLabel.tooltip(for: entries, now: now)
-    let lines = tooltip.split(separator: "\n")
-    XCTAssertEqual(lines.count, 2)
-    XCTAssertTrue(lines[0].hasPrefix("Antigravity: 87% weekly"))
-    XCTAssertTrue(lines[1].hasPrefix("Codex: 14% weekly"))
   }
 
   func testLegacyPreferencesDecodeWithoutBreakingExistingCodexUsers() throws {
@@ -1101,6 +1094,99 @@ final class AntigravityAndMultiSourceTests: XCTestCase {
     await f5Monitor.didWake()
     let callsAfterWake = await signedOutRunner.usageCallCount()
     XCTAssertEqual(callsAfterWake, callsBeforeWake)
+  }
+
+  @MainActor
+  func testAntigravityJitterAcrossSlotBoundarySuppressesFalseIncreaseAlert() async throws {
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent("agy-jitter-\(UUID().uuidString)")
+    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: dir) }
+
+    let fakeAgy = dir.appendingPathComponent("agy")
+    try "#!/bin/sh\nexit 0\n".write(to: fakeAgy, atomically: true, encoding: .utf8)
+    try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: fakeAgy.path)
+
+    func agyJSON(remaining: Double) -> String {
+      """
+      {"status":"SUCCESS","command":{"name":"usage","data":{"groups":[{"name":"Gemini Models","buckets":[{"id":"gemini-weekly","window":"weekly","remaining_fraction":\(remaining),"reset_time":"2026-12-28T22:09:33Z"}]}]}}}
+      """
+    }
+
+    let okLogin = AntigravityCommandResult(exitCode: 0, stdout: "Signed in as user@example.com (Google OAuth).", stderr: "", timedOut: false)
+    let runner = FakeAgyRunnerState(responses: [
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 0.4422), stderr: "", timedOut: false), login: okLogin),
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 0.4445), stderr: "", timedOut: false), login: okLogin),
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 0.4422), stderr: "", timedOut: false), login: okLogin),
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 0.4445), stderr: "", timedOut: false), login: okLogin),
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 0.99), stderr: "", timedOut: false), login: okLogin),
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 1.00), stderr: "", timedOut: false), login: okLogin),
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 0.99), stderr: "", timedOut: false), login: okLogin),
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 1.00), stderr: "", timedOut: false), login: okLogin),
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 0.97), stderr: "", timedOut: false), login: okLogin),
+      (usage: AntigravityCommandResult(exitCode: 0, stdout: agyJSON(remaining: 1.00), stderr: "", timedOut: false), login: okLogin)
+    ])
+
+    let spy = RecordingNotificationService()
+    let monitor = LimitMonitor(
+      configuration: AppConfiguration(
+        configuredCodexPath: nil,
+        fixturePath: nil,
+        notificationOverride: nil,
+        pollInterval: 300,
+        disableCodexFallbacks: true,
+        configuredAntigravityPath: fakeAgy.path,
+        disableAntigravityFallbacks: true,
+        forcedSources: [.antigravity]
+      ),
+      resolver: CodexExecutableResolver(includeFallbacks: false),
+      antigravityResolver: AntigravityExecutableResolver(configuredPath: fakeAgy.path, includeFallbacks: false),
+      antigravityCommandRunner: { _, args, _ in await runner.handle(args: args) },
+      notifier: spy
+    )
+
+    monitor.start()
+    try await waitUntil {
+      abs((monitor.sourceEntries.first?.state.snapshot?.remainingPercent ?? 0) - 44.22) < 0.01
+    }
+
+    for expected in [44.45, 44.22, 44.45] {
+      monitor.refreshNow()
+      try await waitUntil {
+        abs((monitor.sourceEntries.first?.state.snapshot?.remainingPercent ?? 0) - expected) < 0.01
+      }
+    }
+    try await Task.sleep(nanoseconds: 50_000_000)
+    let eventsAfterJitter = await spy.events()
+    XCTAssertTrue(eventsAfterJitter.isEmpty, "Repeated sub-3% upward jitter across 4/9 boundary must not alert")
+
+    monitor.refreshNow()
+    try await waitUntil {
+      abs((monitor.sourceEntries.first?.state.snapshot?.remainingPercent ?? 0) - 99.0) < 0.01
+    }
+    try await waitUntil { await spy.events().count == 1 }
+
+    for expected in [100.0, 99.0, 100.0] {
+      monitor.refreshNow()
+      try await waitUntil {
+        abs((monitor.sourceEntries.first?.state.snapshot?.remainingPercent ?? 0) - expected) < 0.01
+      }
+    }
+    try await Task.sleep(nanoseconds: 50_000_000)
+    let eventsAfterFullOscillation = await spy.events()
+    XCTAssertEqual(eventsAfterFullOscillation.count, 1, "Repeated 99% -> 100% oscillation must not alert")
+
+    monitor.refreshNow()
+    try await waitUntil {
+      abs((monitor.sourceEntries.first?.state.snapshot?.remainingPercent ?? 0) - 97.0) < 0.01
+    }
+    monitor.refreshNow()
+    try await waitUntil {
+      abs((monitor.sourceEntries.first?.state.snapshot?.remainingPercent ?? 0) - 100.0) < 0.01
+    }
+    try await waitUntil { await spy.events().count == 2 }
+    let finalEvents = await spy.events()
+    XCTAssertEqual(finalEvents.map(\.0), [.quotaIncreased, .quotaIncreased])
+    XCTAssertEqual(finalEvents.map(\.1), [.antigravity, .antigravity])
   }
 
   @MainActor

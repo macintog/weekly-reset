@@ -1,6 +1,8 @@
 import Foundation
 
 enum LimitNotificationPolicy {
+  static let minimumQuotaIncreasePercent: Double = 3
+
   static func event(
     previous: RateLimitSnapshot?,
     current: RateLimitSnapshot,
@@ -26,8 +28,11 @@ enum LimitNotificationPolicy {
 
     let previousSlots = QuotaIndicatorSlots.filledSlots(forRemainingPercent: previous.remainingPercent)
     let currentSlots = QuotaIndicatorSlots.filledSlots(forRemainingPercent: current.remainingPercent)
+    let increase = current.remainingPercent - previous.remainingPercent
+    let restoredToFull = current.remainingPercent >= 100
+    let meetsIncreaseThreshold = increase + 1e-9 >= minimumQuotaIncreasePercent
 
-    if preferences.restored, currentSlots > previousSlots {
+    if preferences.restored, meetsIncreaseThreshold, currentSlots > previousSlots || restoredToFull {
       return .quotaIncreased
     }
 
