@@ -4,22 +4,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Weekly Reset</title>
         <item>
-            <title>0.2.1</title>
-            <pubDate>Thu, 24 Dec 2026 14:17:52 -0500</pubDate>
+            <title>0.2.2</title>
+            <pubDate>Fri, 01 Jan 2027 14:34:09 -0500</pubDate>
             <link>https://macintog.github.io/weekly-reset/</link>
-            <sparkle:version>170</sparkle:version>
-            <sparkle:shortVersionString>0.2.1</sparkle:shortVersionString>
+            <sparkle:version>175</sparkle:version>
+            <sparkle:shortVersionString>0.2.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<h1>Weekly Reset 0.2.1</h1>
+            <description><![CDATA[<h1>Weekly Reset 0.2.2</h1>
 <ul>
-  <li><strong>0.2.1:</strong> New app icon matching the dual-source menu bar indicator, with clean edges across light and dark macOS surfaces.</li>
+  <li><strong>0.2.2:</strong> Fixed issue with small quota increase notifications.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://macintog.github.io/weekly-reset/downloads/WeeklyReset-v0.2.1-b170.zip" length="3248792" type="application/octet-stream" sparkle:edSignature="vVs4DxLfXc+HJQV21+AukN2qSPKBK+lAlry7GzuQ4UR3ypZGHI4hz+FxcNVoY0d5H5xxh59xotsCg+lnFOabAQ=="></enclosure>
+            <enclosure url="https://macintog.github.io/weekly-reset/downloads/WeeklyReset-v0.2.2-b175.zip" length="3237880" type="application/octet-stream" sparkle:edSignature="LRL3QRKtDGTQHn93E8OdoPevr49VWcez9AN/JT+oxjWPt5iOH9gE71VJCK2ZhJDZKug7ahY4jLdGOoOZjuonBw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: jc0rtvPrnqHV6oTYVGXEcDYHFfPVmRMi5FgaefrrgMY4+MmjdWAHjMdBPxiXNSqHGLbBFGwzY9orKsTshILfDg==
-length: 1428
+edSignature: RIngO0u+CXAJbM84cj4CVH7OTjpVJTHe8NDKpQkjx098JnSh0PR0qNW3iqPVfl1KPAfX30Ns14wAWabpGf/KBA==
+length: 1368
 -->
